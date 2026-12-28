@@ -1,6 +1,9 @@
 
 import os
 import asyncio
+import threading
+from flask import Flask
+
 from telegram import Update
 from telegram.ext import (
     Application,
@@ -8,11 +11,21 @@ from telegram.ext import (
     ContextTypes
 )
 
+web_app = Flask(__name__)
+
+@web_app.route("/")
+def home():
+    return "Goddex Fighter Bot is running!", 200
+
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    web_app.run(host="0.0.0.0", port=port)
+
 # =====================================
 # BOT TOKEN
 # =====================================
 
-BOT_TOKEN = "8873506060:AAGS_46GTymavxX1p3XThnjiWFzZwcYyg_0"
+BOT_TOKEN = "BOT_TOKEN"
 
 # =====================================
 # EDITABLE SENTENCES
@@ -140,9 +153,16 @@ def main():
     app.add_handler(CommandHandler("stop", stop))
 
     print("Bot is running...")
+    
+    threading.Thread(
+
+         target=run_web,
+         daemon=True
+
+    ).start()
 
     app.run_polling()
 
 
 if __name__ == "__main__":
-    main()
+       main()
