@@ -25,7 +25,7 @@ def run_web():
 # BOT TOKEN
 # =====================================
 
-BOT_TOKEN = "BOT_TOKEN"
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 # =====================================
 # EDITABLE SENTENCES
